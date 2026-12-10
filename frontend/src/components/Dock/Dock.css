@@ -45,8 +45,6 @@
   border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
-/* Bouton sans bordure (fullscreen) — supprimé, même style que les autres */
-
 .dock-icon {
   display: flex;
   align-items: center;

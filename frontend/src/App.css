@@ -33,6 +33,38 @@ header p {
   font-size: 1.5rem;
 }
 
+footer {
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+footer .dock-panel {
+  pointer-events: auto;
+}
+
+@keyframes opacity {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* DASHBOARD */
 .dashboard-main {
   display: flex;
   justify-content: center;
@@ -54,67 +86,6 @@ header p {
   font-size: 1.5rem;
 }
 
-footer {
-  display: flex;
-  justify-content: center;
-  position: fixed;
-  bottom: 1rem;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  pointer-events: none;
-}
-
-footer>div {
-  width: 95%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-content {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-footer .dock-panel {
-  pointer-events: auto;
-}
-
-.login-btn {
-  position: inline-block;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: .6rem .7rem;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  color: white;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background .3s ease-in-out;
-}
-
-.login-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-@keyframes opacity {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 .btn {
   font-size: .9rem;
   font-weight: 600;
@@ -128,16 +99,7 @@ footer .dock-panel {
   margin: 0 5px;
 }
 
-.btn:hover {
-  background-color: white;
-}
-
-.btn.active {
-  background-color: white;
-  color: black;
-}
-
-/* SETTINGS PANEL */
+/* SETTINGS */
 .settings-overlay {
   position: fixed;
   top: 0;
@@ -153,10 +115,11 @@ footer .dock-panel {
 }
 
 .settings-panel {
-  background: #111;
-  color: white;
-  padding: 2rem;
-  width: 350px;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 50px 2rem 2rem;
+  width: 400px;
   max-width: 90vw;
   height: 100vh;
   box-sizing: border-box;
@@ -209,13 +172,335 @@ footer .dock-panel {
   }
 }
 
-/* FOCUS PAGE */
+.st-header {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+.st-header h2 {
+  font-size: 3rem;
+}
+
+.st-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.3s;
+}
+
+.st-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+.st-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.5rem;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.st-tab {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: degular;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.st-tab:hover {
+  color: white;
+}
+
+.st-tab.active {
+  background: white;
+  color: black;
+  font-weight: 600;
+}
+
+.st-content {
+  animation: stFadeUp 0.3s ease-out;
+}
+
+@keyframes stFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.st-section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 1.2rem 0 0.6rem;
+}
+
+.st-card {
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+.st-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.st-row + .st-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.st-row-label {
+  display: block;
+}
+
+.st-row-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+
+.st-value {
+  color: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Interrupteur */
+.st-toggle {
+  flex-shrink: 0;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border: none;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.st-toggle span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.25s;
+}
+
+.st-toggle.on {
+  background: #34d399;
+}
+
+.st-toggle.on span {
+  transform: translateX(18px);
+}
+
+.st-stepper {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.st-stepper button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.st-stepper button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.st-stepper input {
+  width: 36px;
+  border: none;
+  background: transparent;
+  color: white;
+  text-align: center;
+  font-family: degular;
+  font-size: 1rem;
+  -moz-appearance: textfield;
+}
+
+.st-stepper input::-webkit-inner-spin-button,
+.st-stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.st-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-family: degular;
+  font-size: 0.9rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.st-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.st-btn--primary {
+  background: white;
+  color: black;
+  font-weight: 600;
+}
+
+.st-btn--primary:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.st-btn--danger {
+  border-color: rgba(251, 113, 133, 0.4);
+  background: rgba(251, 113, 133, 0.15);
+  color: #fda4af;
+}
+
+.st-btn--danger:hover {
+  background: rgba(251, 113, 133, 0.3);
+}
+
+.st-btn--block {
+  display: block;
+  width: 100%;
+}
+
+.st-error {
+  color: #fda4af;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Compte */
+.st-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.st-profile p {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.st-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.st-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.st-empty p {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.st-empty-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.st-wallpapers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.st-wallpaper {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.st-wallpaper:hover {
+  transform: scale(1.03);
+}
+
+.st-wallpaper.active {
+  border-color: white;
+}
+
+.st-wallpaper span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  font-family: degular;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+/* FOCUS */
 .focus-modes,
 .focus-controls {
   display: flex;
   justify-content: center;
   gap: 1rem;
-  animation: none;
 }
 
 .focus-modes button {
@@ -249,8 +534,7 @@ footer .dock-panel {
   width: 30px;
 }
 
-
-/* TASKS PAGE */
+/* TASKS */
 .tasks-content {
   width: 90%;
   max-width: 1000px;
@@ -363,6 +647,7 @@ main div .task-card p {
   opacity: 0.3;
   cursor: default;
 }
+
 .tasks-error {
   color: #ff8a8a;
   text-align: center;

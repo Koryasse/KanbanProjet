@@ -67,14 +67,12 @@ function Dashboard() {
       {activePage === 'Focus' && <Focus />}
       {activePage === 'Tasks' && <Tasks user={user} />}
 
-      {showSettings && <Settings onClose={toggleParameter} closing={settingsClosing} onClosed={onSettingsClosed} />}
+      {showSettings && <Settings onClose={toggleParameter} closing={settingsClosing} onClosed={onSettingsClosed} user={user} onLogout={handleLogout} />}
 
       {/* Footer */}
       <Footer activePage={activePage} setActivePage={setActivePage} toggleParameter={toggleParameter}
         toggleFullscreen={toggleFullscreen}
         isFullscreen={isFullscreen}
-        user={user}
-        onLogout={handleLogout}
       />
     </>
   )
